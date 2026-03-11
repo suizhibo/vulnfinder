@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(gh repo:*)",
+      "Bash(gh api:*)",
+      "Bash(curl -s \"https://api.github.com/repos/3stoneBrother/code-audit/contents?ref=main\" 2>/dev/null | head -200)",
+      "Bash(curl -s \"https://api.github.com/repos/3stoneBrother/code-audit/contents/image?ref=main\" 2>/dev/null)",
+      "Bash(curl -s \"https://api.github.com/repos/3stoneBrother/code-audit/contents/references?ref=main\" 2>/dev/null)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/3stoneBrother/code-audit/main/README.md\" 2>/dev/null)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/3stoneBrother/code-audit/main/README_CN.md\" 2>/dev/null)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/3stoneBrother/code-audit/main/SKILL.md\" 2>/dev/null)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/3stoneBrother/code-audit/main/agent.md\" 2>/dev/null)",
+      "Bash(curl -s \"https://api.github.com/repos/3stoneBrother/code-audit/contents/references/adapters?ref=main\" 2>/dev/null)",
+      "Bash(curl -s \"https://api.github.com/repos/3stoneBrother/code-audit/contents/references/cases?ref=main\" 2>/dev/null)",
+      "Bash(curl -s \"https://api.github.com/repos/3stoneBrother/code-audit/contents/references/checklists?ref=main\" 2>/dev/null)"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+patterns:
+  - name: "sql_injection"
+    description: "SQL Injection vulnerability"
+    severity: "critical"
+    language: "java"
+    cwe_id: "CWE-89"
+    owasp_category: "A03:2021-Injection"
+    sink_patterns:
+      - "executeQuery("
+      - "executeUpdate("
+      - "execute("
+      - "prepareStatement("
+      - "createStatement("
+    source_patterns:
+      - "request.getParameter"
+      - "request.getHeader"
+      - "@RequestParam"
+      - "@PathVariable"
+    sanitizer_patterns:
+      - "PreparedStatement"
+      - "escapeSql"
+    regex_patterns:
+      - "Statement\\.(execute|executeQuery|executeUpdate)\\s*\\(\\s*[^\"]+"
+    remediation: "Use parameterized queries (PreparedStatement) instead of string concatenation"
+    references:
+      - "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+
+  - name: "sql_injection"
+    description: "SQL Injection vulnerability"
+    severity: "critical"
+    language: "python"
+    cwe_id: "CWE-89"
+    owasp_category: "A03:2021-Injection"
+    sink_patterns:
+      - "cursor.execute("
+      - "execute("
+      - "executemany("
+      - "raw("
+    source_patterns:
+      - "request.args"
+      - "request.form"
+      - "request.json"
+    sanitizer_patterns:
+      - "paramstyle"
+      - "sqlalchemy.text"
+    remediation: "Use parameterized queries with placeholders"
+    references:
+      - "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"

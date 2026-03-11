@@ -1,0 +1,104 @@
+sinks:
+  - method: "java.sql.Statement.executeQuery"
+    vuln_type: "sql_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Unsanitized user input in SQL query"
+    remediation: "Use PreparedStatement with parameterized queries"
+    cwe_id: "CWE-89"
+
+  - method: "java.sql.Statement.executeUpdate"
+    vuln_type: "sql_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Unsanitized user input in SQL update"
+    remediation: "Use PreparedStatement with parameterized queries"
+    cwe_id: "CWE-89"
+
+  - method: "java.sql.Statement.execute"
+    vuln_type: "sql_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Unsanitized user input in SQL execution"
+    remediation: "Use PreparedStatement with parameterized queries"
+    cwe_id: "CWE-89"
+
+  - method: "org.springframework.jdbc.core.JdbcTemplate.query"
+    vuln_type: "sql_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Unsanitized user input in JdbcTemplate query"
+    remediation: "Use parameterized queries with JdbcTemplate"
+    cwe_id: "CWE-89"
+
+  - method: "java.lang.Runtime.exec"
+    vuln_type: "command_injection"
+    severity: "critical"
+    param_index: 0
+    description: "User input in command execution"
+    remediation: "Avoid executing commands with user input; use allowlists"
+    cwe_id: "CWE-78"
+
+  - method: "java.lang.ProcessBuilder"
+    vuln_type: "command_injection"
+    severity: "critical"
+    param_index: 0
+    description: "User input in process creation"
+    remediation: "Validate and sanitize command arguments"
+    cwe_id: "CWE-78"
+
+  - method: "javax.servlet.jsp.JspWriter.print"
+    vuln_type: "xss"
+    severity: "high"
+    param_index: 0
+    description: "Unescaped output to response"
+    remediation: "Use output encoding appropriate for the context"
+    cwe_id: "CWE-79"
+
+  - method: "java.io.FileInputStream"
+    vuln_type: "path_traversal"
+    severity: "high"
+    param_index: 0
+    description: "User input in file path"
+    remediation: "Validate and sanitize file paths; use allowlists"
+    cwe_id: "CWE-22"
+
+  - method: "java.io.FileReader"
+    vuln_type: "path_traversal"
+    severity: "high"
+    param_index: 0
+    description: "User input in file path"
+    remediation: "Validate and sanitize file paths; use allowlists"
+    cwe_id: "CWE-22"
+
+  - method: "java.net.URL.openConnection"
+    vuln_type: "ssrf"
+    severity: "high"
+    param_index: 0
+    description: "User input in URL"
+    remediation: "Validate URLs against allowlist"
+    cwe_id: "CWE-918"
+
+  - method: "javax.xml.parsers.DocumentBuilder.parse"
+    vuln_type: "xxe"
+    severity: "critical"
+    param_index: 0
+    description: "XML parsing without disabling external entities"
+    remediation: "Disable DTDs and external entities"
+    cwe_id: "CWE-611"
+
+  - method: "java.io.ObjectInputStream.readObject"
+    vuln_type: "deserialization"
+    severity: "critical"
+    param_index: 0
+    description: "Unsafe deserialization of user data"
+    remediation: "Use JSON or validate with allowlists"
+    cwe_id: "CWE-502"
+
+  - method: "com.fasterxml.jackson.databind.ObjectMapper.readValue"
+    vuln_type: "deserialization"
+    severity: "high"
+    param_index: 0
+    description: "Unsafe JSON deserialization"
+    remediation: "Configure ObjectMapper to prevent default typing"
+    cwe_id: "CWE-502"

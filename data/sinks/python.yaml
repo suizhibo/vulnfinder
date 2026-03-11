@@ -1,0 +1,144 @@
+sinks:
+  - method: "sqlite3.Cursor.execute"
+    vuln_type: "sql_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Unsanitized user input in SQL query"
+    remediation: "Use parameterized queries"
+    cwe_id: "CWE-89"
+
+  - method: "mysql.connector.cursor.execute"
+    vuln_type: "sql_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Unsanitized user input in SQL query"
+    remediation: "Use parameterized queries"
+    cwe_id: "CWE-89"
+
+  - method: "psycopg2.cursor.execute"
+    vuln_type: "sql_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Unsanitized user input in SQL query"
+    remediation: "Use parameterized queries"
+    cwe_id: "CWE-89"
+
+  - method: "django.db.models.QuerySet.raw"
+    vuln_type: "sql_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Raw SQL query with user input"
+    remediation: "Use ORM query methods instead of raw SQL"
+    cwe_id: "CWE-89"
+
+  - method: "os.system"
+    vuln_type: "command_injection"
+    severity: "critical"
+    param_index: 0
+    description: "User input in system command"
+    remediation: "Use subprocess with shell=False"
+    cwe_id: "CWE-78"
+
+  - method: "os.popen"
+    vuln_type: "command_injection"
+    severity: "critical"
+    param_index: 0
+    description: "User input in popen command"
+    remediation: "Use subprocess with shell=False"
+    cwe_id: "CWE-78"
+
+  - method: "subprocess.call"
+    vuln_type: "command_injection"
+    severity: "critical"
+    param_index: 0
+    description: "User input in subprocess call"
+    remediation: "Use shell=False and pass arguments as list"
+    cwe_id: "CWE-78"
+
+  - method: "subprocess.Popen"
+    vuln_type: "command_injection"
+    severity: "critical"
+    param_index: 0
+    description: "User input in Popen"
+    remediation: "Use shell=False and pass arguments as list"
+    cwe_id: "CWE-78"
+
+  - method: "subprocess.run"
+    vuln_type: "command_injection"
+    severity: "critical"
+    param_index: 0
+    description: "User input in subprocess run"
+    remediation: "Use shell=False and pass arguments as list"
+    cwe_id: "CWE-78"
+
+  - method: "flask.render_template_string"
+    vuln_type: "xss"
+    severity: "high"
+    param_index: 0
+    description: "Unescaped template rendering"
+    remediation: "Use render_template with proper escaping"
+    cwe_id: "CWE-79"
+
+  - method: "django.utils.safestring.mark_safe"
+    vuln_type: "xss"
+    severity: "high"
+    param_index: 0
+    description: "Marking user input as safe"
+    remediation: "Only mark truly safe content as safe"
+    cwe_id: "CWE-79"
+
+  - method: "builtins.open"
+    vuln_type: "path_traversal"
+    severity: "high"
+    param_index: 0
+    description: "User input in file open"
+    remediation: "Validate and sanitize file paths"
+    cwe_id: "CWE-22"
+
+  - method: "requests.get"
+    vuln_type: "ssrf"
+    severity: "high"
+    param_index: 0
+    description: "User input in HTTP request"
+    remediation: "Validate URLs against allowlist"
+    cwe_id: "CWE-918"
+
+  - method: "requests.post"
+    vuln_type: "ssrf"
+    severity: "high"
+    param_index: 0
+    description: "User input in HTTP request"
+    remediation: "Validate URLs against allowlist"
+    cwe_id: "CWE-918"
+
+  - method: "pickle.loads"
+    vuln_type: "deserialization"
+    severity: "critical"
+    param_index: 0
+    description: "Unsafe pickle deserialization"
+    remediation: "Use JSON instead of pickle for untrusted data"
+    cwe_id: "CWE-502"
+
+  - method: "yaml.load"
+    vuln_type: "deserialization"
+    severity: "critical"
+    param_index: 0
+    description: "Unsafe YAML loading"
+    remediation: "Use yaml.safe_load instead of yaml.load"
+    cwe_id: "CWE-502"
+
+  - method: "eval"
+    vuln_type: "code_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Evaluating user input as code"
+    remediation: "Avoid eval; use ast.literal_eval for literals"
+    cwe_id: "CWE-94"
+
+  - method: "exec"
+    vuln_type: "code_injection"
+    severity: "critical"
+    param_index: 0
+    description: "Executing user input as code"
+    remediation: "Avoid exec; use safer alternatives"
+    cwe_id: "CWE-94"
